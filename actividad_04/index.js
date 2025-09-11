@@ -21,16 +21,42 @@ app.get('/', (req, res) => {
 
 // obtener productos (json)
 app.get('/api/products', async (req, res) => {
-    const list = await model.getProducts();
-    res.json(list);
+    try {
+        const list = await model.getProducts();
+        res.json(list);
+    } catch(error) {
+        console.log(error);
+        res.status(500).json({msg: "Estamos presentando inconvenientes, intente nuevamente más tarde por favor."});
+    }
 });
 
 // obtener productos x id
 app.get('/api/products/:id', async (req, res) => {
-    const [id] = req.params;
+    const {id}= req.params;
     const data = await model.getProductById(id);
+    
+    if(data == 'Not Found'){
+        res.status(404).json({msg: "Producto no encontrado."});
+        return;
+    }
 
     res.json(data);
+});
+
+app.post('/api/products', async (req, res) => {
+    try {
+        const body = req.body;
+        const {name, author, price} = body;
+        if(!name || !author || !price) {
+            res.status(400).json({msg: "Hay campos incompletos."});
+            return;
+        }
+        const id = await model.addProduct(body);
+        res.status(200).json({msg: "Producto guardad", id});
+    } catch(error) {
+        console.log(error);
+        res.status(500).json({msg: "Estamos presentando inconvenientes, intente nuevamente más tarde por favor."});
+    }
 });
 
 console.log('API');

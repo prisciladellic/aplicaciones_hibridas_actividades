@@ -9,15 +9,9 @@ class ProductManager {
     }
 
     async loadProducts() {
-        try {
             const data = await fs.readFile(this.path);
             this.products = JSON.parse(data);
             return this.products;
-        } catch (error) {
-            this.products = [];
-            return this.products;
-        }
-
     }
 
     async saveProduct(){
@@ -28,20 +22,20 @@ class ProductManager {
         } catch (error) {
             console.error('Los datos no se han podido guardar');
         }
-        
     }
 
-    async addProduct(product, autor, price){
-        await this.loadProducts();
+    async addProduct(product){
+        this.products = await this.loadProducts();
         const id = crypto.randomUUID();
         this.products.push({
             id: id,
-            nombre: product,
-            autor: autor, 
-            price: price
+            name: product.name,
+            author: product.author, 
+            price: product.price
         });
 
         await this.saveProduct();
+        return id;
     }
 
     async getProducts(){
@@ -52,7 +46,8 @@ class ProductManager {
     async getProductById(id) {
         await this.loadProducts();
         const product = this.products.find(p => p.id === id);
-        return product;
+
+        return product ? product : 'Not Found';
     }
 
     async deleteProductById(id) {
