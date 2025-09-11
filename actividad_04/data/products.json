@@ -1,0 +1,26 @@
+[
+  {
+    "id": "eccd192d-1d6f-452a-b34e-1048ea9d5b0f",
+    "nombre": "Noches Blanchas",
+    "autor": "Fiódor Dostoyevski",
+    "price": 12000
+  },
+  {
+    "id": "c65380ec-eb83-4883-b11b-2f2c8f8a0d89",
+    "nombre": "Siddhartha",
+    "autor": "Hermann Hesse",
+    "price": 10000
+  },
+  {
+    "id": "ba3ca50a-83c6-44ef-9523-86d88a67059c",
+    "nombre": "Notas del Subsuelo",
+    "autor": "Fiódor Dostoyevski",
+    "price": 13000
+  },
+  {
+    "id": "636b2c89-4ceb-495c-9663-eb6691aa70ce",
+    "nombre": "Crimen y Castigo",
+    "autor": "Fiódor Dostoyevski",
+    "price": 15000
+  }
+]
